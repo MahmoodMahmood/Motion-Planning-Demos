@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caravan GNC: guidance, navigation and control, takeoff to landing</title>
+  <meta name="description" content="An interactive 3D course on guidance, navigation and control, taught on a simulated Cessna 208B Grand Caravan from takeoff to landing.">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- B612 was designed by Airbus for reading cockpit displays -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono&display=swap">
+  <link rel="stylesheet" href="css/caravan.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="app">
+    <main class="view" id="view">
+      <div id="stage" class="stage"></div>
+      <div id="instruments" class="instruments" hidden></div>
+      <div id="hint" class="hint" hidden></div>
+      <div id="transport" class="transport" hidden></div>
+      <div id="loading" class="loading">Building the terrain</div>
+    </main>
+    <section class="profile" id="profile" aria-label="Vertical profile along the route"></section>
+    <aside class="panel">
+      <header class="masthead">
+        <a href="index.html">All demos</a>
+        <h1>Caravan GNC</h1>
+        <button type="button" id="contents-button" aria-expanded="false" aria-controls="contents">Chapters</button>
+      </header>
+      <nav id="contents" class="contents" hidden aria-label="Chapters"></nav>
+      <div id="progress" class="progress" aria-hidden="true"></div>
+      <article id="chapter" class="chapter" tabindex="-1"></article>
+      <footer class="pager">
+        <button type="button" id="previous">Previous</button>
+        <button type="button" id="next" class="primary">Next</button>
+      </footer>
+    </aside>
+  </div>
+  <noscript>This demo needs JavaScript and WebGL.</noscript>
+  <script type="module" src="js/three/caravan/main.js"></script>
+</body>
+
+</html>
